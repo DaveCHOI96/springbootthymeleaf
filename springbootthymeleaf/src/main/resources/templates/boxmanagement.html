@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Document</title>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/main.css}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/nav.css}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/commons/commons.css}" />
+	<link rel="stylesheet" type="text/css" th:href="@{/css/managerpagetoolex.css}" />
+</head>
+
+<body>
+	<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+	<div id="mainContainer" class="blurContainer">
+		<div th:replace="~{fragments/nav :: nav}"></div>
+		
+		<div class="managerpagetoolex-modal-container">
+			<div class="managerpagetoolex-tab-nav">
+				<ul>
+					<li class="tabs"><a th:href="@{/momentlock/membermanagement}">회원관리</a></li>
+			        <li class="tabs active"><a th:href="@{/momentlock/boxmanagement}">상자관리</a></li>
+			        <li class="tabs"><a th:href="@{/momentlock/capsulemanagement}">타임캡슐 관리</a></li>
+					<li class="tabs"><a th:href="@{/momentlock/subscriptionmanagement}">구독관리</a></li>
+				</ul>
+			</div>
+			
+			<!-- 모달창 -->
+			<div class="modal_3">
+			 <h1>상자 페이지</h1>
+			   <tbody>
+				<div>
+				 <tr th:each="box : ${boxes}">
+			       <td th:text="${box.boxid}">1</td>
+			       <td th:text="${box.boxname}">기본 상자</td>
+			       <td th:text="${box.ownerName}">공개</td>
+			       <td th:text="${box.boxregdate}">2025-10-02</td>
+				   <td>
+					<form th:action="@{/momentlock/boxes/delete/{id}(id=${box.boxId})}" method="post" onsubmit="return confirm('정말로 이 상자를 삭제하시겠습니까?');">
+					  <button type="submit" class="delete-btn">삭제</button>
+					</form>
+				   </td>
+			     </tr>
+			     <tr th:if="${#lists.isEmpty(boxes)}">
+			       <td colspan="5">표시할 상자 데이터가 없습니다.</td>
+			     </tr>
+				</div>
+		       </tbody>
+		     </div>
+		</div>	
+	</div>
+	<div th:replace="~{fragments/footer :: footer}"></div>
+	<script th:src="@{/js/nav.js}" defer></script>
+	<script th:src="@{/js/managerpagetoolex.js}" defer></script>
+</body>
+
+</html>
